@@ -8,10 +8,6 @@
     "grass_0": "res/texture/hexagon/grass_0.png",
     "grass_1": "res/texture/hexagon/grass_1.png",
 
-    "hex_shadow": "res/texture/hexagon/hex_shadow.png",
-
-    "apple": "res/texture/item/apple.png",
-
     "black_0": "res/texture/hexagon/black.png",
     "light_gray_0": "res/texture/hexagon/light_gray.png",
     "white_0": "res/texture/hexagon/white.png",

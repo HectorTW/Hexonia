@@ -144,8 +144,8 @@ export class Engine {
     
     requestChunkData(chunk_coord_name){
         const chunk = this.world.chunkData[chunk_coord_name];
-        const chunk_data = chunk.hexData;
         if (!chunk) return;
+        const chunk_data = chunk.hexData;
         this.worker.postMessage({ 
             "type": 'get_chunk_data_done',
             "data": {

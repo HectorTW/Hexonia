@@ -22,8 +22,8 @@ class UiManager {
     }
     async openUi(ui_type_name){
         this.isActive = true;
-        const ui_class = RESOURCES_MANAGER.getUI(ui_type_name);
-        this.UI_div.innerHTML = RESOURCES_MANAGER.getHTML(ui_type_name);
+        const ui_class = RESOURCES_MANAGER.get_UI(ui_type_name);
+        this.UI_div.innerHTML = RESOURCES_MANAGER.get_HTML(ui_type_name);
         this.UI_obj = new ui_class();
         await this.UI_obj.onStart();
     }

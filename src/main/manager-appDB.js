@@ -104,6 +104,6 @@ class AppDataBase {
     }
 }
 
-export const APP_DB_MANAGER = new AppDataBase();
+export const APP_DB_MANAGER = new AppDataBase(200);
 
 

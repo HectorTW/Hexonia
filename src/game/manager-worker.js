@@ -1,4 +1,4 @@
-import { DRAWER_MANAGER } from "/src/game/manager-drawer.js"
+import { CHUNK_MANAGER } from "/src/game/manager-chunk.js"
 import { HUD_MANAGER } from "/src/game/manager-hud.js"
 
 class WorkerManager {
@@ -6,6 +6,7 @@ class WorkerManager {
         this.workerObject = null;
     }
     async initialize(save_name){
+        console.log('WORKER :>> start');
         this.workerObject = new Worker("/private-worker.js", { type: "module" });
         await this.postMessageAndWait(
             "initialize_worker_object",
@@ -22,7 +23,7 @@ class WorkerManager {
                 case "get_chunk_data_done":
                     const chunk_coord_name = data.chunk_coord_name;
                     const chunk_data = data.chunk_data;
-                    DRAWER_MANAGER.receivedChunksList[chunk_coord_name] = chunk_data;
+                    CHUNK_MANAGER.received_chunks_data_list[chunk_coord_name] = chunk_data;
                     break;
                 case "get_inventorys_data_done":
                     const inventory_id = data.inventory_id;

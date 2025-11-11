@@ -17,7 +17,7 @@ class Application {
         await RESOURCES_MANAGER.initialize(
             {
                 "html": true,
-                "image": true,
+                "texture": true,
                 "block": true,
                 "inventorys": true,
                 "control_setings": true,

@@ -1,6 +1,6 @@
 class Settings {
     constructor() {
-        this["render-distance"] = 6;
+        this["render-distance"] = 7;
         this["render-threshold"] = 2;
     }
 

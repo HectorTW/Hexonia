@@ -6,11 +6,11 @@ export class Slot {
     set(count, id, meta = null) {
         this.count = count
         this.id = id
-        if (meta === null && RESOURCES_MANAGER.getBlock(ID_MANAGER.get_item_name(this.id)).hasOwnProperty("metaItem")) meta = jsonPS(ATLAS_ITEMS[id]["metaItem"])
+        if (meta === null && RESOURCES_MANAGER.get_block_data(ID_MANAGER.get_item_name(this.id)).hasOwnProperty("metaItem")) meta = jsonPS(ATLAS_ITEMS[id]["metaItem"])
         this.meta = meta
     }
     addCount(amount) {
-        let maxCountStack = RESOURCES_MANAGER.getBlock(ID_MANAGER.get_item_name(this.id)).maxCountStack
+        let maxCountStack = RESOURCES_MANAGER.get_block_data(ID_MANAGER.get_item_name(this.id)).maxCountStack
         let put
         if (amount + this.count > maxCountStack) {
             put = maxCountStack - this.count
@@ -46,7 +46,7 @@ export class Slot {
     }
     howMuchCanBeAdded(slot) {
         if (!this.objectsEqual([this.id, this.meta], [slot.id, slot.meta])) return 0
-        let maxCountStack = RESOURCES_MANAGER.getBlock(ID_MANAGER.get_item_name(this.id))["maxCountStack"]
+        let maxCountStack = RESOURCES_MANAGER.get_block_data(ID_MANAGER.get_item_name(this.id))["maxCountStack"]
         return maxCountStack - this.count
     }
     destroy() {

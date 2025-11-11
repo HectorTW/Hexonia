@@ -35,7 +35,7 @@ export class World{
         const chunk = this.chunkData[(x >> 4) + "," + (y >> 4)];
         if (!chunk) return
         const block_name = ID_MANAGER.get_block_name(id);
-        const block = RESOURCES_MANAGER.getBlock(block_name);
+        const block = RESOURCES_MANAGER.get_block_data(block_name);
         const chunk_coord_x = GTC(x);
         const chunk_coord_y = GTC(y);
 

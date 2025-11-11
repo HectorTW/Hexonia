@@ -10,7 +10,7 @@ export class Hud {
         this.hud_id = hud_id;
         this.inventory_id = inventory_id;
 
-        this.hud_div.innerHTML = RESOURCES_MANAGER.getHTML(hud_type_name);
+        this.hud_div.innerHTML = RESOURCES_MANAGER.get_HTML(hud_type_name);
     }
     onStart(){};
     onDraw(){}
@@ -41,9 +41,9 @@ export class Hud {
             ctx.imageSmoothingEnabled = false;
 
             const item_name = ID_MANAGER.get_item_name(item_id);
-            const block = RESOURCES_MANAGER.getBlock(item_name);
+            const block = RESOURCES_MANAGER.get_block_data(item_name);
             const image_name = block.texture;
-            const image = RESOURCES_MANAGER.getImage(image_name);
+            const image = RESOURCES_MANAGER.get_item_texture(image_name);
             const item_type = block.type;
 
             if (item_type == "block") {

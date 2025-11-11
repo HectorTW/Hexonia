@@ -1,9 +1,10 @@
 import { APPLICATION_MANAGER } from "/src/main/Application.js"
 
 import { ACTIONS_MANAGER } from "/src/game/manager-actions.js"
-import { DRAWER_MANAGER } from "/src/game/manager-drawer.js"
 import { COORD_FACTORY } from "/src/game/grid/coord-factory.js"
 import { Hud } from "/src/game/Hud.js"
+
+import { RENDERER_MANAGER } from "/src/game/manager-renderer.js"
 
 export class HudDebug extends Hud {
     onUpdate(){
@@ -14,7 +15,7 @@ export class HudDebug extends Hud {
         const distance = ACTIONS_MANAGER.mouse_hex_coord?.getDistanceFromHex(COORD_FACTORY.create_hex(0,0));
 
         document.querySelector("#debug #info").innerHTML = `
-            FPS : ${DRAWER_MANAGER.frames_per_second}<br>
+            FPS : ${RENDERER_MANAGER.frames_per_second}<br>
             TPS : ${Math.round(1000/APPLICATION_MANAGER.tick.tps)}<br>
             Mouse: <br>
             >>  HexCoord : ${hex_coord_x}, ${hex_coord_y}<br>

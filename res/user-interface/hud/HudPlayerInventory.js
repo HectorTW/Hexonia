@@ -33,6 +33,7 @@ export class HudPlayerInventory extends Hud {
         info.style.left = Math.min(mouse_local_coord.x - 32, window_size.width - 20 - info_text.offsetWidth) + "px"
         info.style.top = Math.min(mouse_local_coord.y - 32, window_size.height - 10 - info_text.offsetHeight) + "px"
 
+        if (!this.inventory_data) return
         const isInHand = this.inventory_data.cells[40].slot?.id;
         const topElement = INPUT_MANAGER.topElement;
         if (topElement?.getAttribute("type") !== "cell") return

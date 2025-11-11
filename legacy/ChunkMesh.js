@@ -51,18 +51,18 @@ export class ChunkMesh{
             const id1 = chunck_data[dataIndex + 2];
             const { x, y } = hexCoordsInChunk[i];
             if (id1) {
-                const texture1_name = RESOURCES_MANAGER.getBlock(ID_MANAGER.get_block_name(id1)).texture + "_1";
+                const texture1_name = RESOURCES_MANAGER.get_block_data(ID_MANAGER.get_block_name(id1)).texture + "_1";
                 this.drawHexTexture(ctx1, x, y, texture1_name, hexWidthInPixels, hexHeightInPixels);
-                this.drawHexTexture(ctxShadow, x, y, "hex_shadow", doubleHexWidth, doubleHexHeight );
+                // this.drawHexTexture(ctxShadow, x, y, "hex_shadow", doubleHexWidth, doubleHexHeight );
             } else if (id0){
-                const texture0_name = RESOURCES_MANAGER.getBlock(ID_MANAGER.get_block_name(id0)).texture + "_0";
+                const texture0_name = RESOURCES_MANAGER.get_block_data(ID_MANAGER.get_block_name(id0)).texture + "_0";
                 this.drawHexTexture(ctx0, x, y, texture0_name, hexWidthInPixels, hexHeightInPixels);
             }
         }
     }
-    drawHexTexture(ctx, coordX, coordY, imageName, width, height) {
-        if (!imageName) return;
-        ctx.drawImage(RESOURCES_MANAGER.getImage(imageName), coordX, coordY, width, height)
+    drawHexTexture(ctx, coord_x, coord_y, image_name, width, height) {
+        if (!image_name) return;
+        ctx.drawImage(RESOURCES_MANAGER.get_hex_texture(image_name), coord_x, coord_y, width, height)
     }
     getChunkCoord(){
         return this.chunk_coord;

@@ -26,7 +26,7 @@ export class Cell {
         this.INVENTORY.isChanges = true;
     }
     isUnstackable() {
-        if (this.isSlot() && RESOURCES_MANAGER.getBlock(ID_MANAGER.get_item_name(this.slot.id)).maxCountStack < 2) return true;
+        if (this.isSlot() && RESOURCES_MANAGER.get_block_data(ID_MANAGER.get_item_name(this.slot.id)).maxCountStack < 2) return true;
         return false;
     }
     isSlot() {

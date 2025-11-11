@@ -26,6 +26,8 @@ class DrawerManager {
         this.canvas_game = document.createElement("canvas");
         this.canvas_selected = document.createElement("canvas");
         this.canvas_game.id = "canvas-game";
+        this.canvas_game.style.zIndex = 10;
+
         this.canvas_selected.id = "canvas-selected";
         document.getElementById("app").appendChild(this.canvas_game);
         document.getElementById("app").appendChild(this.canvas_selected);
@@ -87,11 +89,10 @@ class DrawerManager {
     draw(){
         this.frames_per_second_count++;
 
-        // draw chunks from receivedChunksList
-        for (const chunkName in this.receivedChunksList) {
-            const chunkMesh = this.chunk_mesh_container[chunkName];
-            if (!chunkMesh) continue
-            chunkMesh.drawChunk(this.receivedChunksList[chunkName]);
+        for (const chunk_name in this.receivedChunksList) {
+            const chunk_mesh = this.chunk_mesh_container[chunk_name];
+            if (!chunk_mesh) continue
+            chunk_mesh.drawChunk(this.receivedChunksList[chunk_name]);
         }
         this.receivedChunksList = {};
 
@@ -200,7 +201,7 @@ class DrawerManager {
     }
     drawHexTexture (ctx, centerCoordX, centerCoordY, imageName, scale) {
         if (!imageName) return;
-        const image = RESOURCES_MANAGER.getImage(imageName);
+        const image = RESOURCES_MANAGER.get_hex_texture(imageName);
         if (!image) return;
         ctx.drawImage(
             image,
@@ -285,6 +286,7 @@ class DrawerManager {
         this.ctx_offScreenShadowTime.imageSmoothingEnabled = false;
 
         this.ctx_offScreenShadow.globalAlpha = 0.6;
+        this.ctx_game.globalAlpha = 0.3;
         this.ctx_selected.lineWidth = 5;
         this.ctx_selected.strokeStyle = "Black";
     }

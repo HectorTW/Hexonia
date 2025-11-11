@@ -57,7 +57,7 @@ class HudManager {
         new_div.setAttribute("inventory-id", inventory_id);
         this.main_HUD_divs[main_hud_name].appendChild(new_div);
 
-        const hud_class = RESOURCES_MANAGER.getHUD(hud_type_name)
+        const hud_class = RESOURCES_MANAGER.get_HUD(hud_type_name)
         const HUD = new hud_class(hud_type_name, new_div, hud_id, inventory_id);
         this.HUD_container[hud_id] = HUD
 
@@ -89,8 +89,8 @@ class HudManager {
     }
     draw(){}
     update(){
-        if (!this.isActive) return
         if (INPUT_MANAGER.is_window_resized()) this.on_resize();
+        if (!this.isActive) return
 
         if (INPUT_MANAGER.is_action_just_pressed("open-inventory")) {
             this.isHudMenuOpen ? this.close_menu() : this.open_menu()

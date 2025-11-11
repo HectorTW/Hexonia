@@ -1,8 +1,8 @@
 import { INPUT_MANAGER } from "/src/main/manager-input.js"
 
-import { DRAWER_MANAGER } from "/src/game/manager-drawer.js"
 import { WORKER_MANAGER } from "/src/game/manager-worker.js"
 import { COORD_FACTORY } from "/src/game/grid/coord-factory.js"
+import { CHUNK_MANAGER } from "/src/game/manager-chunk.js";
 
 class CameraManager {
     constructor() {
@@ -69,7 +69,8 @@ class CameraManager {
         if (!has_resized && !has_moved && !has_zoomed) return;
 
         if (this.check_center_chunk_coord() || has_zoomed) {
-            DRAWER_MANAGER.check_view_distance();
+            CHUNK_MANAGER.check_view_distance();
+
             WORKER_MANAGER.postMessage(
                 "send_camera_coord",
                 {"camera_center_chunk_coord": this.center_chunk_coord} 
