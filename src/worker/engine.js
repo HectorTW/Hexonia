@@ -25,6 +25,9 @@ export class Engine {
         this.heroes.push(new Hero(COORD_FACTORY.create_hex(10, 10)));
         await this.checkLoadChunks(true);
         this.world.setBlock(3, 3, 1, ID_MANAGER.get_block_id("base:base_core"));
+        this.world.setBlock(3, 4, 1, ID_MANAGER.get_block_id("base:base_core"));
+        console.log('object :>> ', this.inventorys_container);
+        INVENTORYS_MANAGER.inventorys_container.getObject(1).cells[2].setSlot(64, 3)
         this.tick = setInterval(this.update, 10);
     }
     async loadChunksFromCenter(chunk_coord, isAwait = false){

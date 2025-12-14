@@ -14,7 +14,7 @@ self.onmessage = async function(event) {
         case "initialize_worker_object":
             const save_name = data.save_name
             await RESOURCES_MANAGER.initialize({
-                "block": true,
+                "blocks": true,
                 "inventorys": true,
             });
             await SAVE_DB_MANAGER.initialize("save:" + save_name);

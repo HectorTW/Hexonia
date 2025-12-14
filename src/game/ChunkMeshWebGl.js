@@ -27,17 +27,17 @@ export class ChunkMeshWebGl{
         let vertex_index = [0, 0];
     
         // Создаем геометрию для каждого тайла
-        const hexCornersCoordsInChunk = HEX_PROP_MANAGER.hexCornersCoordsInChunk;
+        const hex_texture_corners_coord_in_chunk = HEX_PROP_MANAGER.hex_texture_corners_coord_in_chunk;
         const hex_ids = []
-        for (let i = 0; i < hexCornersCoordsInChunk.length; i++) {
+        for (let i = 0; i < hex_texture_corners_coord_in_chunk.length; i++) {
             const dataIndex = 4 * i;
             hex_ids[0] = chunck_data[dataIndex];
             hex_ids[1] = chunck_data[dataIndex + 2];
-            const { x1, y1, x2, y2, } = hexCornersCoordsInChunk[i];
+            const { x1, y1, x2, y2, } = hex_texture_corners_coord_in_chunk[i];
             for (let k = 0; k < 2; k++){
                 if (hex_ids[k] == 0) continue
                 const block_name = ID_MANAGER.get_block_name(hex_ids[k]);
-                const block_texture_name = RESOURCES_MANAGER.get_block_data(block_name).texture
+                const block_texture_name = RESOURCES_MANAGER.get_item("blocks", block_name).texture
                 const block_texture_id = TEXTURE_ATLAS_MANAGER.get_texture_id(block_texture_name + "_" + k);
                 const block_texture_coords = TEXTURE_ATLAS_MANAGER.get_texture_coords(block_texture_id);
 

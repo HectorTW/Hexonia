@@ -1,74 +1,109 @@
 import { RESOURCES_MANAGER } from "/src/main/manager-resources.js"
-import { RENDERER_MANAGER } from "/src/game/manager-renderer.js"
+import { HEX_PROP_MANAGER } from "/src/main/manager-hexProp.js"
 
 class TextureAtlasManager {
     constructor() {
-        this.textures = []; // id -> ImageData
-        this.texture_ids = {}; // имя файла -> id
-        this.texture_coords = []; // id -> {u1, v1, u2, v2}
-        this.atlas_texture = null;
-        this.atlas_width = 0;
-        this.atlas_height = 0;
-        this.tile_width = 52;
-        this.tile_height = 60;
-        this.atlas_tile_width = 0;
-        this.atlas_tile_height = 0;
+        this.padding = 1;
         this.canvas = null;
+        this.atlas_texture = null;
+        this.texture_name_to_atlas_coord = {};
     }
     async initialize(){
-        const gl = RENDERER_MANAGER.get_gl_context();
+        // Считаем количество текстур 
+        const frame_full = RESOURCES_MANAGER.get_all_items("hexagon_frame_full_textures");
+        const frame_null = RESOURCES_MANAGER.get_all_items("hexagon_frame_null_textures");
+        const full_names = Object.keys(frame_full);
+        const null_names = Object.keys(frame_null);
+        const full_length = full_names.length;
+        const null_length = null_names.length;
+        const sorted_full = full_names.sort();
+        const sorted_null = null_names.sort();
 
-        // Создаём id для текстур
-        const images = RESOURCES_MANAGER.get_hexagon_texture_container();
-        const sorted_keys = Object.keys(images).sort();
-        for (let index = 0; index < sorted_keys.length; index++) {
-            const image_name = sorted_keys[index];
-            const image = images[image_name];
-            this.texture_ids[image_name] = index;
-            this.textures[index] = image;
-        }
-        console.log('this :>> ', this);
+        const textures_amount = 2 * full_length + null_length;
 
-        // Создаём атлас
-        const padding = 1;
-        const textures_per_row = Math.ceil(Math.sqrt(this.textures.length));
-        const textures_per_col = Math.ceil(this.textures.length / textures_per_row);
-        
-        this.atlas_tile_width = this.tile_width + padding * 2;
-        this.atlas_tile_height = this.tile_height + padding * 2;
-        this.atlas_width = textures_per_row * this.atlas_tile_width;
-        this.atlas_height = textures_per_col * this.atlas_tile_height;
+        // Считаем параметры атласа
+        const padding = this.padding;
+        const tile_width = HEX_PROP_MANAGER.hex_texture_width;
+        const tile_height = HEX_PROP_MANAGER.hex_texture_height;
+        const atlas_tile_width = tile_width + padding * 2;
+        const atlas_tile_height = tile_height + padding * 2;
 
-        this.canvas = document.createElement('canvas');
-        this.canvas.width = this.atlas_width;
-        this.canvas.height = this.atlas_height;
-        // document.getElementById("app").appendChild(this.canvas)
-        const ctx = this.canvas.getContext('2d');
+        const textures_per_row = Math.ceil(Math.sqrt(textures_amount));
+        const textures_per_col = Math.ceil(textures_amount / textures_per_row);
+        const atlas_width = textures_per_row * atlas_tile_width;
+        const atlas_height = textures_per_col * atlas_tile_height;
 
-        ctx.fillStyle = "RGBA(0, 0, 0, 0)";
-        ctx.fillRect(0, 0, this.atlas_width, this.atlas_height);
-
-        // Размещаем текстуры в атласе
-        for (let index = 0; index < this.textures.length; index++){
-            const image = this.textures[index];
-
+        // Заполняем tile_id_to_canvas_coords и tile_id_to_atlas_coords
+        const tile_id_to_canvas_coords = [];
+        const tile_id_to_atlas_coords = [];
+        for (let index = 0; index < textures_amount; index++) {
             const row = Math.floor(index / textures_per_row);
             const col = index % textures_per_row;
             
-            const x = col * this.atlas_tile_width + padding;
-            const y = row * this.atlas_tile_height + padding;
+            const x = col * atlas_tile_width + padding;
+            const y = row * atlas_tile_height + padding;
 
-            ctx.drawImage(image, x, y, this.tile_width, this.tile_height);
+            const u1 = x / atlas_width;
+            const v1 = y / atlas_height;
+            const u2 = (x + tile_width) / atlas_width;
+            const v2 = (y + tile_height) / atlas_height;
 
-            const u1 = x / this.atlas_width;
-            const v1 = y / this.atlas_height;
-            const u2 = (x + this.tile_width) / this.atlas_width;
-            const v2 = (y + this.tile_height) / this.atlas_height;
-
-            this.texture_coords[index] = { u1, v1, u2, v2 };
+            tile_id_to_canvas_coords[index] = [x, y];
+            tile_id_to_atlas_coords[index] = [u1, v1, u2, v2];
         }
 
-        // Создаем WebGL текстуру из атласа
+        // Создаём канвас для атласа
+        this.canvas = document.createElement('canvas');
+        this.canvas.width = atlas_width;
+        this.canvas.height = atlas_height;
+        const ctx = this.canvas.getContext('2d');
+        ctx.fillStyle = "RGBA(0, 0, 0, 0)";
+        ctx.imageSmoothingEnabled = false;
+        ctx.fillRect(0, 0, atlas_width, atlas_height);
+
+        // Размещаем текстуры в атласе
+        const frame_0 = RESOURCES_MANAGER.get_item("hexagon_extra_textures", "frame_full_layer_0")
+        const frame_1 = RESOURCES_MANAGER.get_item("hexagon_extra_textures", "frame_full_layer_1")
+
+        // Размещаем текстуры в атласе
+        const draw_tile = (position, image) => {
+            const [x, y] = tile_id_to_canvas_coords[position];
+            ctx.drawImage(image, x, y, tile_width, tile_height);
+        }
+
+        sorted_full.forEach((image_name, index) => {
+            const img = frame_full[image_name];
+            const position_0 = index * 2;
+            const position_1 = index * 2 + 1;
+            
+            draw_tile(position_0, img);
+            draw_tile(position_0, frame_0);
+            this.texture_name_to_atlas_coord[image_name + "_0"] = tile_id_to_atlas_coords[position_0];
+            
+            draw_tile(position_1, img);
+            draw_tile(position_1, frame_1);
+            this.texture_name_to_atlas_coord[image_name + "_1"] = tile_id_to_atlas_coords[position_1];
+        });
+        
+        sorted_null.forEach((image_name, index) => {
+            const img = frame_null[image_name];
+            const position = index + full_length;
+            draw_tile(position, img);
+            this.texture_name_to_atlas_coord[image_name] = tile_id_to_atlas_coords[position];
+        });
+        // console.log('this.canvas :>> ', this.canvas);
+        // document.getElementById("app").appendChild(this.canvas);
+        // this.canvas.style.position = "absolute"
+        // this.canvas.style.zIndex = "10"
+        // this.canvas.style.top = 0;
+        // this.canvas.style.left = 0;
+        // // this.canvas.width = "100%"
+
+        console.log('this :>> ', this);
+    }
+
+    // Создаем WebGL текстуру из атласа
+    initialize_atlas_texture(gl){
         this.atlas_texture = gl.createTexture();
         gl.bindTexture(gl.TEXTURE_2D, this.atlas_texture);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, this.canvas);
@@ -76,7 +111,6 @@ class TextureAtlasManager {
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-
     }
 
     get_texture_id = (texture_name) => this.texture_ids[texture_name] || 0;

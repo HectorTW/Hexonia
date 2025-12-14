@@ -1,36 +1,50 @@
 class hexProp  {
     constructor() {
-        this.chunkDepth = 16;
-        
-        this.hexHeightInPixels = 60;
-        this.hexWidthInPixels = 54;
+        this.chunk_depth = 16;
+        this.hex_texture_width = 54;
+        this.hex_texture_height = 60;
+        this.hex_global_width = this.hex_texture_width/this.hex_texture_height;
 
-        this.hexRatio = this.hexWidthInPixels/this.hexHeightInPixels;
+        // Заполняем координаты углов текстур блоков в чанке
+        this.hex_texture_corners_coord_in_chunk = [];
+        for (let x = 0; x < this.chunk_depth; x++){
+            for (let y = 0; y < this.chunk_depth; y++){
+                let x_coord = x * this.hex_global_width - this.hex_global_width*0.5;
+                if (y % 2 == 1) {
+                    x_coord += this.hex_global_width/2;
+                }
+                let y_coord = y * 0.75 * 1 - 0.5;
+                this.hex_texture_corners_coord_in_chunk.push({
+                    "x1": x_coord,
+                    "y1": y_coord,
+                    "x2": x_coord + this.hex_global_width,
+                    "y2": y_coord + 1
+                });
+            }
+        }
 
-        this.chunkHeightInPixels = this.hexHeightInPixels * (this.chunkDepth * 3/4 + 0.5);
-        this.chunkWidthInPixels = this.hexWidthInPixels * (this.chunkDepth + 0.5);
-        this.hexCoordsInChunk = this.getHexCoordInChunk();
-        this.hexCornersCoordsInChunk = this.getHexCornersCoordInChunk();
-
-        this.framePoint = [
-            [0, this.hexHeightInPixels/2],
-            [this.hexWidthInPixels/2, this.hexHeightInPixels/4],
-            [this.hexWidthInPixels/2, -this.hexHeightInPixels/4],
-            [0, -this.hexHeightInPixels/2],
-            [-this.hexWidthInPixels/2, -this.hexHeightInPixels/4],
-            [-this.hexWidthInPixels/2, this.hexHeightInPixels/4]
+        // Заполняем координаты точек построения шестиугольной рамки
+        // относительно центра блока
+        const height = this.hex_texture_height
+        const width = this.hex_texture_width
+        this.frame_point = [
+            [0, height/2],
+            [width/2, height/4],
+            [width/2, -height/4],
+            [0, -height/2],
+            [-width/2, -height/4],
+            [-width/2, height/4]
         ];
 
-        this.neighbors = {
-            "0": [
+        this.neighbors = [
+            [
                 [-1, -1],
                 [ 0, -1],
                 [ 1,  0],
                 [ 0,  1],
                 [-1,  1],
                 [-1,  0],
-            ],
-            "1": [
+            ],[
                 [ 0, -1],
                 [ 1, -1],
                 [ 1,  0],
@@ -38,35 +52,7 @@ class hexProp  {
                 [ 0,  1],
                 [-1,  0],
             ]
-        }
-    }
-    getHexCoordInChunk(){
-        let array = [];
-        for (let x = 0; x < this.chunkDepth; x++){
-            for (let y = 0; y < this.chunkDepth; y++){
-                let yCoord = y * 0.75 * this.hexHeightInPixels;
-                let xCoord = x * this.hexWidthInPixels;
-                if (y % 2 == 1) {
-                    xCoord += this.hexWidthInPixels/2;
-                }
-                array.push({"x": xCoord, "y": yCoord});
-            }
-        }
-        return array;
-    }
-    getHexCornersCoordInChunk(){
-        let array = [];
-        for (let x = 0; x < this.chunkDepth; x++){
-            for (let y = 0; y < this.chunkDepth; y++){
-                let yCoord = y * 0.75 * 1;
-                let xCoord = x * this.hexRatio;
-                if (y % 2 == 1) {
-                    xCoord += this.hexRatio/2;
-                }
-                array.push({"x1": xCoord, "y1": yCoord, "x2": xCoord + this.hexRatio, "y2": yCoord + 1});
-            }
-        }
-        return array;
+        ]
     }
 }
 

@@ -1,0 +1,6 @@
+{
+    "cobblestone": "res/texture/hexagon/cobblestone.png",
+    "stone": "res/texture/hexagon/stone.png",
+    "grass": "res/texture/hexagon/grass.png",
+    "dirt": "res/texture/hexagon/dirt.png"
+}

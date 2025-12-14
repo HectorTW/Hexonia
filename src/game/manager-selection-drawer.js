@@ -30,13 +30,13 @@ class SelectionDrawerManager {
 
         ctx.clearRect(0, 0, canvas.width, canvas.height)
 
-        const scale_ratio_for_hex = CAMERA_MANAGER.scale / HEX_PROP_MANAGER.hexHeightInPixels;
-        const framePoints = HEX_PROP_MANAGER.framePoint;
+        const scale_ratio_for_hex = CAMERA_MANAGER.scale / HEX_PROP_MANAGER.hex_texture_height;
+        const frame_points = HEX_PROP_MANAGER.frame_point;
         const coord3 = ACTIONS_MANAGER.mouse_hex_coord.toGlobal().toLocal();
 
         ctx.beginPath();
-        for (let i = 0; i < framePoints.length; i++) {
-            const point = framePoints[i];
+        for (let i = 0; i < frame_points.length; i++) {
+            const point = frame_points[i];
             ctx.lineTo(
                 coord3.x + point[0] * scale_ratio_for_hex,
                 coord3.y + point[1] * scale_ratio_for_hex

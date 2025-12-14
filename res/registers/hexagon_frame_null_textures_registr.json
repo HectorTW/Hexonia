@@ -1,0 +1,18 @@
+{
+    "light_gray": "res/texture/hexagon/light_gray.png",
+    "dark_brown": "res/texture/hexagon/dark_brown.png",
+    "dark_gray": "res/texture/hexagon/dark_gray.png",
+    "ligh_blue": "res/texture/hexagon/ligh_blue.png",
+    "orange": "res/texture/hexagon/orange.png",
+    "yellow": "res/texture/hexagon/yellow.png",
+    "black": "res/texture/hexagon/black.png",
+    "white": "res/texture/hexagon/white.png",
+    "brown": "res/texture/hexagon/brown.png",
+    "green": "res/texture/hexagon/green.png",
+    "pink": "res/texture/hexagon/pink.png",
+    "gray": "res/texture/hexagon/gray.png",
+    "lime": "res/texture/hexagon/lime.png",
+    "blue": "res/texture/hexagon/blue.png",
+    "sky": "res/texture/hexagon/sky.png",
+    "red": "res/texture/hexagon/red.png"
+}

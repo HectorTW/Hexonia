@@ -31,7 +31,7 @@ class Input {
         this.topElement = null;
 
         this.setupEventListeners();
-        this.setupSettings(RESOURCES_MANAGER.control_setings.default);
+        this.setupSettings(RESOURCES_MANAGER.containers.control_setings.default);
     }
     setupSettings(settings){
         for (const actionName in settings) {

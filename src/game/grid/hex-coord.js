@@ -10,20 +10,20 @@ export class HexCoord {
     }
     toChunk() {
         return new ChunkCoord(
-            Math.floor(this.x/HEX_PROP_MANAGER.chunkDepth),
-            Math.floor(this.y/HEX_PROP_MANAGER.chunkDepth)
+            Math.floor(this.x/HEX_PROP_MANAGER.chunk_depth),
+            Math.floor(this.y/HEX_PROP_MANAGER.chunk_depth)
         )
     }
     toGlobal(){
         return new GlobalCoord(
-            HEX_PROP_MANAGER.hexRatio * (this.x - Math.floor(this.y / 2) + this.y / 2),
+            HEX_PROP_MANAGER.hex_global_width * (this.x - Math.floor(this.y / 2) + this.y / 2),
             0.75 * this.y
         )
     }
     toHexInChunk(){
         return new HexCoord(
-            this.x - Math.floor(this.x/HEX_PROP_MANAGER.chunkDepth) * HEX_PROP_MANAGER.chunkDepth,
-            this.y - Math.floor(this.y/HEX_PROP_MANAGER.chunkDepth) * HEX_PROP_MANAGER.chunkDepth,
+            this.x - Math.floor(this.x/HEX_PROP_MANAGER.chunk_depth) * HEX_PROP_MANAGER.chunk_depth,
+            this.y - Math.floor(this.y/HEX_PROP_MANAGER.chunk_depth) * HEX_PROP_MANAGER.chunk_depth,
         )
     }
     equal(hexCoord){

@@ -1,0 +1,38 @@
+{
+    "HTMLs": [
+        "text",
+        "res/registers/html_registr.json"
+    ],
+    "items": [
+        "json",
+        "res/registers/items_registr.json"
+    ],
+    "blocks": [
+        "json",
+        "res/registers/blocks_registr.json"
+    ],
+    "inventorys": [
+        "json",
+        "res/registers/inventorys_registr.json"
+    ],
+    "item_textures": [
+        "image",
+        "res/registers/item_textures_registr.json"
+    ],
+    "control_setings": [
+        "json",
+        "res/registers/control_setings_registr.json"
+    ],
+    "hexagon_extra_textures": [
+        "image",
+        "res/registers/hexagon_extra_textures_registr.json"
+    ],
+    "hexagon_frame_full_textures": [
+        "image",
+        "res/registers/hexagon_frame_full_textures_registr.json"
+    ],
+    "hexagon_frame_null_textures": [
+        "image",
+        "res/registers/hexagon_frame_null_textures_registr.json"
+    ]
+}

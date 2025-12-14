@@ -36,7 +36,7 @@ export class Inventory {
         this.cells = [];
         this.inventory_type = obj.inventory_type_name;
         this.extra_information = obj.extra_information;
-        const inventory_type_array = RESOURCES_MANAGER.get_inventory(obj.inventory_type_name);
+        const inventory_type_array = RESOURCES_MANAGER.get_item("inventorys", obj.inventory_type_name);
         for (let index = 0; index < inventory_type_array.length; index++) {
             this.cells[index] = new CELL_CLASS_REGISTRY[inventory_type_array[index]](this);
         }

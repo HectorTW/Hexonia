@@ -23,7 +23,6 @@ export class HudPlayerInventory extends Hud {
             }
         }
 
-        
         const info = this.hud_div.querySelector("#under_mouse_info");
         const info_text = this.hud_div.querySelector("#under_mouse_info_text");
 

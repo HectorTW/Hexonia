@@ -13,7 +13,7 @@ class Renderer {
 
         this.canvas = document.createElement("canvas");
         this.canvas.id = "canvas-game";
-        document.getElementById("app").appendChild(this.canvas);
+        document.getElementById("app").appendChild(document.createElement("canvas"));
 
         this.gl = this.canvas.getContext('webgl', { alpha: true });
         this.gl.enable(this.gl.BLEND);
@@ -164,9 +164,12 @@ class Renderer {
     get_chunk_matrix(chunk) {
         const scale = CAMERA_MANAGER.scale;
         const coord = CAMERA_MANAGER.center_global_coord;
-        const chunk_depth = HEX_PROP_MANAGER.chunkDepth
-        const tx = (HEX_PROP_MANAGER.hexRatio*(chunk.x*16 - 0.5) - coord.x);
-        const ty = (chunk.y * (chunk_depth * 0.75) - 0.5 - coord.y);
+        const chunk_depth = HEX_PROP_MANAGER.chunk_depth
+        // const tx = (HEX_PROP_MANAGER.hex_global_width*(chunk.x*16 - 0.5) - coord.x);
+        // const ty = (chunk.y * (chunk_depth * 0.75) - 0.5 - coord.y);
+
+        const tx = HEX_PROP_MANAGER.hex_global_width*(chunk.x*chunk_depth) - coord.x;
+        const ty = chunk.y * (chunk_depth * 0.75) - coord.y;
         
 
         // Матрица проекции: масштаб и смещение

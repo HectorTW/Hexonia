@@ -19,7 +19,7 @@ export class GlobalCoord {
         this.y -= global_coord.y;
     }
     toHex() {
-        let hex_x = this.x / HEX_PROP_MANAGER .hexRatio - this.y / 1.5
+        let hex_x = this.x / HEX_PROP_MANAGER .hex_global_width - this.y / 1.5
         let hex_y = this.y / 0.75
     
         let round_hex_x = Math.round(hex_x)

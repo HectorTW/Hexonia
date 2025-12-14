@@ -1,3 +1,4 @@
+import { TEXTURE_ATLAS_MANAGER } from "/src/game/manager-texture-atlas.js"
 import { RESOURCES_MANAGER } from "/src/main/manager-resources.js"
 import { SETINGS_MANAGER } from "/src/main/manager-setings.js"
 import { INPUT_MANAGER } from "/src/main/manager-input.js"
@@ -16,21 +17,27 @@ class Application {
         console.log("%cApplication :>> initialize", "background-color: green; font-weight: bold");
         await RESOURCES_MANAGER.initialize(
             {
-                "html": true,
-                "texture": true,
-                "block": true,
+                "UIs": true,
+                "HUDs": true,
+                "HTMLs": true,
+                "items": true,
+                "blocks": true,
                 "inventorys": true,
+                "item_textures": true,
                 "control_setings": true,
-                "item": true,
+                "hexagon_extra_textures": true,
+                "hexagon_frame_full_textures": true,
+                "hexagon_frame_null_textures": true
             }
-        );
+        )
         await UI_MANAGER.initialize();
+        TEXTURE_ATLAS_MANAGER.initialize();
         SETINGS_MANAGER.initialize();
         INPUT_MANAGER.initialize();
         ID_MANAGER.initialize();
 
         // DEBUG //
-        await UI_MANAGER.UI_obj.onClick["qick_start_button"]();
+        // await UI_MANAGER.UI_obj.onClick["qick_start_button"]();
         // DEBUG //
 
         this.tick = setInterval(this.doMainTick, 10)

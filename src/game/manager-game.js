@@ -20,7 +20,7 @@ class GameManager {
         ACTIONS_MANAGER.initialize();
         CAMERA_MANAGER.initialize();
         RENDERER_MANAGER.initialize();
-        TEXTURE_ATLAS_MANAGER.initialize();
+        TEXTURE_ATLAS_MANAGER.initialize_atlas_texture(RENDERER_MANAGER.get_gl_context());
         SELECTION_DRAWER_MANAGER.initialize();
         CHUNK_MANAGER.initialize();
         HUD_MANAGER.initialize();
