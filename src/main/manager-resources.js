@@ -10,10 +10,15 @@ import { UiStart } from "/res/user-interface/ui/UiStart.js"
 
 class Resources {
     constructor() {
-        this.containers = {}
+        this.containers = {};
     }
+
+    get_item = (container_name, item_name) => this.containers[container_name][item_name];
+
+    get_all_items = (container_name) => this.containers[container_name];
+    
     async initialize(initialize_setings) {
-        console.group("%cResources :>> initialize", "background-color: green; font-weight: bold");
+        console.group("%cRESOURCES_MANAGER :>> initialize", "background-color: green; font-weight: bold");
 
         const registers_register = await this.load_file("res/registers/registers_registr.json", "json")
         for (const register_name in registers_register){
@@ -61,7 +66,7 @@ class Resources {
         }
         // time
 
-        console.log('this :>> ', this);
+        console.log('RESOURCES_MANAGER :>> ', this);
         console.groupEnd();
     };
 
@@ -70,7 +75,7 @@ class Resources {
         const container = await this.load_files(file_paths_obj, files_type);
         this.containers[container_name] = container;
         const number_of_elements = Object.keys(container).length;
-        console.log("%cResources :>>", "color: green", number_of_elements, "items of ", container_name, " load done");
+        console.log(container_name,":>>", number_of_elements, "items load done");
     }
 
     async load_file(file_path, type, key) {
@@ -112,9 +117,6 @@ class Resources {
         }
         return loaded_files;
     }
-
-    get_item = (container_name, item_name) => this.containers[container_name][item_name];
-    get_all_items = (container_name) => this.containers[container_name];
 }
 
 export const RESOURCES_MANAGER = new Resources();

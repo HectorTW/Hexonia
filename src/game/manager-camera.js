@@ -1,7 +1,8 @@
 import { INPUT_MANAGER } from "/src/main/manager-input.js"
 
-import { WORKER_MANAGER } from "/src/game/manager-worker.js"
+import { RENDERER_MANAGER } from "/src/game/manager-renderer.js"
 import { COORD_FACTORY } from "/src/game/grid/coord-factory.js"
+import { WORKER_MANAGER } from "/src/game/manager-worker.js"
 import { CHUNK_MANAGER } from "/src/game/manager-chunk.js";
 
 class CameraManager {
@@ -70,6 +71,7 @@ class CameraManager {
 
         if (this.check_center_chunk_coord() || has_zoomed) {
             CHUNK_MANAGER.check_view_distance();
+            RENDERER_MANAGER.update_view_distance();
 
             WORKER_MANAGER.postMessage(
                 "send_camera_coord",

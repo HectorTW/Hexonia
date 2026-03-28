@@ -1,16 +1,7 @@
 {
-    "pack": "base",
-    "type": "block",
-    "tags": [
-        "grass"
-    ],
-    "texture": "grass",
     "frame": "full",
+    "layers_textures": ["grass_0","grass_1"],
     "defaultMeta": 0,
-    "layers": [
-        1,
-        2
-    ],
     "break":{
         "necessaryInstrumentLvl": "wood",
         "bestToll": "pickaxe",
@@ -24,5 +15,12 @@
             }
         ]
     },
-    "maxCountStack": 64
+
+    "item_texture": "grass",
+    "pack": "base",
+    "type": "block",
+    "tags": [
+        "grass"
+    ],
+    "layers": [1,2]
 }

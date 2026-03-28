@@ -34,5 +34,13 @@
     "hexagon_frame_null_textures": [
         "image",
         "res/registers/hexagon_frame_null_textures_registr.json"
+    ],
+    "ui_textures": [
+        "image",
+        "res/registers/textures_registr.json"
+    ],
+    "ui_structures": [
+        "json",
+        "res/registers/inventorys_registr.json"
     ]
 }

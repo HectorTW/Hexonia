@@ -4,7 +4,7 @@ import { COORD_FACTORY } from "/src/game/grid/coord-factory.js"
 class Input {
     constructor() {}
     initialize(){
-        console.log("%cInput :>> initialize", "background-color: green; font-weight: bold");
+        console.group("%cINPUT_MANAGER :>> initialize", "background-color: green; font-weight: bold");
 
         this.prev_mouse_local_coord = COORD_FACTORY.create_local(0, 0);
         this.mouse_local_coord = COORD_FACTORY.create_local(0, 0);
@@ -32,6 +32,7 @@ class Input {
 
         this.setupEventListeners();
         this.setupSettings(RESOURCES_MANAGER.containers.control_setings.default);
+        console.groupEnd();
     }
     setupSettings(settings){
         for (const actionName in settings) {

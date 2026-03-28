@@ -1,5 +1,5 @@
 import { RESOURCES_MANAGER } from '/src/main/manager-resources.js';
-import { ID_MANAGER } from '/src/main/manager-id.js';
+import { ITEM_ID_MANAGER } from '/src/main/manager-id-item.js';
 import { Slot } from "/src/game/item/Slot.js"
 
 export class Cell {
@@ -26,7 +26,7 @@ export class Cell {
         this.INVENTORY.isChanges = true;
     }
     isUnstackable() {
-        if (this.isSlot() && RESOURCES_MANAGER.get_item("blocks", ID_MANAGER.get_item_name(this.slot.id)).maxCountStack < 2) return true;
+        if (this.isSlot() && RESOURCES_MANAGER.get_item("blocks", ITEM_ID_MANAGER.get_name(this.slot.id)).maxCountStack < 2) return true;
         return false;
     }
     isSlot() {

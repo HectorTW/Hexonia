@@ -1,16 +1,15 @@
 import { RESOURCES_MANAGER } from '/src/main/manager-resources.js';
-import { ID_MANAGER } from '/src/main/manager-id.js';
+import { ITEM_ID_MANAGER } from '/src/main/manager-id-item.js';
 
 export class Slot {
     constructor() {}
     set(count, id, meta = null) {
-        this.count = count
-        this.id = id
-        if (meta === null && RESOURCES_MANAGER.get_block_data(ID_MANAGER.get_item_name(this.id)).hasOwnProperty("metaItem")) meta = jsonPS(ATLAS_ITEMS[id]["metaItem"])
-        this.meta = meta
+        this.count = count;
+        this.id = id;
+        this.meta = meta || ITEM_ID_MANAGER.get_default_meta(id);
     }
     addCount(amount) {
-        let maxCountStack = RESOURCES_MANAGER.get_block_data(ID_MANAGER.get_item_name(this.id)).maxCountStack
+        let maxCountStack = RESOURCES_MANAGER.get_block_data(ITEM_ID_MANAGER.get_name(this.id)).maxCountStack
         let put
         if (amount + this.count > maxCountStack) {
             put = maxCountStack - this.count
@@ -19,23 +18,15 @@ export class Slot {
             this.count += amount
             put = amount
         }
-        this.CELL &&
-            this.CELL.INVENTORY &&
-            this.CELL.INVENTORY.OWNER &&
-            this.CELL.INVENTORY.OWNER.update &&
-            this.CELL.INVENTORY.OWNER.update("base")
+        this.CELL?.INVENTORY?.OWNER?.update?.("base")
         return put
     }
     minusCount(amount) {
-        if (amount < 1) return 0
+        if (amount < 1) return 0 
         let minus = Math.min(this.count, amount)
         this.count -= amount
         if (this.count < 1) this.destroy()
-        this.CELL &&
-            this.CELL.INVENTORY &&
-            this.CELL.INVENTORY.OWNER &&
-            this.CELL.INVENTORY.OWNER.update &&
-            this.CELL.INVENTORY.OWNER.update("base")
+        this.CELL?.INVENTORY?.OWNER?.update?.("base")
         return minus
     }
     minusDurability(damage) {
@@ -46,7 +37,7 @@ export class Slot {
     }
     howMuchCanBeAdded(slot) {
         if (!this.objectsEqual([this.id, this.meta], [slot.id, slot.meta])) return 0
-        let maxCountStack = RESOURCES_MANAGER.get_block_data(ID_MANAGER.get_item_name(this.id))["maxCountStack"]
+        let maxCountStack = RESOURCES_MANAGER.get_block_data(ITEM_ID_MANAGER.get_name(this.id))["maxCountStack"]
         return maxCountStack - this.count
     }
     destroy() {

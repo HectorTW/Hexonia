@@ -11,7 +11,8 @@ class UiManager {
         this.activeButtonAtr = null;
     }
     initialize(){
-        console.log("%cAppUiManager :>> initialize", "background-color: green; font-weight: bold");
+        console.group("%cUI_MANAGER :>> initialize", "background-color: green; font-weight: bold");
+        console.groupEnd();
         
         this.UI_div = document.createElement("div");
         document.getElementById("app").appendChild(this.UI_div);

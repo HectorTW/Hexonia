@@ -1,11 +1,11 @@
 import { INVENTORYS_MANAGER } from '/src/worker/manager-inventorys.js';
 import { SAVE_DB_MANAGER } from '/src/worker/manager-saveDB.js';
-import { ID_MANAGER } from '/src/main/manager-id.js';
+import { BLOCK_ID_MANAGER } from "/src/main/manager-id-block.js";
 
-import { World } from "/src/worker/world.js"
-import { Hero } from "/src/worker/hero.js"
+import { World } from "/src/worker/world.js";
+import { Hero } from "/src/worker/hero.js";
 
-import { COORD_FACTORY } from "/src/game/grid/coord-factory.js"
+import { COORD_FACTORY } from "/src/game/grid/coord-factory.js";
 
 export class Engine {
     constructor (worker){
@@ -24,9 +24,7 @@ export class Engine {
         this.world = new World();
         this.heroes.push(new Hero(COORD_FACTORY.create_hex(10, 10)));
         await this.checkLoadChunks(true);
-        this.world.setBlock(3, 3, 1, ID_MANAGER.get_block_id("base:base_core"));
-        this.world.setBlock(3, 4, 1, ID_MANAGER.get_block_id("base:base_core"));
-        console.log('object :>> ', this.inventorys_container);
+        this.world.setBlock(3, 3, 1, BLOCK_ID_MANAGER.get_id("base:base_core"));
         INVENTORYS_MANAGER.inventorys_container.getObject(1).cells[2].setSlot(64, 3)
         this.tick = setInterval(this.update, 10);
     }

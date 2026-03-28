@@ -1,7 +1,8 @@
 import { INVENTORYS_MANAGER } from '/src/worker/manager-inventorys.js';
 import { RESOURCES_MANAGER } from '/src/main/manager-resources.js';
 import { SAVE_DB_MANAGER } from '/src/worker/manager-saveDB.js';
-import { ID_MANAGER } from '/src/main/manager-id.js';
+import { BLOCK_ID_MANAGER } from '/src/main/manager-id-block.js';
+import { ITEM_ID_MANAGER } from '/src/main/manager-id-item.js';
 
 import { Engine } from '/src/worker/engine.js';
 import * as logic from '/src/worker/logic.js';
@@ -15,11 +16,13 @@ self.onmessage = async function(event) {
             const save_name = data.save_name
             await RESOURCES_MANAGER.initialize({
                 "blocks": true,
+                "items": true,
                 "inventorys": true,
             });
             await SAVE_DB_MANAGER.initialize("save:" + save_name);
             await INVENTORYS_MANAGER.initialize(self);
-            await ID_MANAGER.initialize();
+            await BLOCK_ID_MANAGER.initialize(true);
+            await ITEM_ID_MANAGER.initialize(true);
             await SAVE_DB_MANAGER.initDB();
             self.engine = new Engine(self);
             await self.engine.init();

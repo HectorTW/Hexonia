@@ -1,11 +1,13 @@
 class Settings {
     constructor() {
-        this["render-distance"] = 7;
+        this["render-distance"] = 8;
         this["render-threshold"] = 2;
+        this["rendering-mode"] = "2d";
     }
 
     initialize() {
-        console.log("%cSettings :>> initialize", "background-color: green; font-weight: bold");
+        console.group("%cSETINGS_MANAGER :>> initialize", "background-color: green; font-weight: bold");
+        console.groupEnd();
     };
 
 }

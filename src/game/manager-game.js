@@ -2,7 +2,6 @@ import { INPUT_MANAGER } from "/src/main/manager-input.js"
 import { UI_MANAGER } from "/src/main/manager-ui.js"
 
 import { SELECTION_DRAWER_MANAGER } from "/src/game/manager-selection-drawer.js"
-import { TEXTURE_ATLAS_MANAGER } from "/src/game/manager-texture-atlas.js"
 import { RENDERER_MANAGER } from "/src/game/manager-renderer.js"
 import { ACTIONS_MANAGER } from "/src/game/manager-actions.js"
 import { CAMERA_MANAGER } from "/src/game/manager-camera.js"
@@ -20,7 +19,6 @@ class GameManager {
         ACTIONS_MANAGER.initialize();
         CAMERA_MANAGER.initialize();
         RENDERER_MANAGER.initialize();
-        TEXTURE_ATLAS_MANAGER.initialize_atlas_texture(RENDERER_MANAGER.get_gl_context());
         SELECTION_DRAWER_MANAGER.initialize();
         CHUNK_MANAGER.initialize();
         HUD_MANAGER.initialize();

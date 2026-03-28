@@ -1,6 +1,6 @@
 import { INVENTORYS_MANAGER } from '/src/worker/manager-inventorys.js';
 import { RESOURCES_MANAGER } from '/src/main/manager-resources.js';
-import { ID_MANAGER } from '/src/main/manager-id.js';
+import { BLOCK_ID_MANAGER } from "/src/main/manager-id-block.js"
 
 import { Chunk } from '/src/worker/chunk.js';
 
@@ -26,21 +26,19 @@ export class World{
     genHexDev(x, y) {
         const x16 = x >> 4;
         const y16 = y >> 4;
-        const color1 = (x16 + y16) & 1 ? ID_MANAGER.get_block_id("base:cobblestone") : ID_MANAGER.get_block_id("base:stone");
-        const color2 = (x & 15) && (y & 15) ? ID_MANAGER.get_block_id("base:aer") : ID_MANAGER.get_block_id("base:dirt");
+        const color1 = (x16 + y16) & 1 ? BLOCK_ID_MANAGER.get_id("base:cobblestone") : BLOCK_ID_MANAGER.get_id("base:stone");
+        const color2 = (x & 15) && (y & 15) ? BLOCK_ID_MANAGER.get_id("base:aer") : BLOCK_ID_MANAGER.get_id("base:dirt");
         return [color1, color2];
     }
     
     setBlock(x, y, z, id){
         const chunk = this.chunkData[(x >> 4) + "," + (y >> 4)];
         if (!chunk) return
-        const block_name = ID_MANAGER.get_block_name(id);
-        const block = RESOURCES_MANAGER.get_block_data(block_name);
         const chunk_coord_x = GTC(x);
         const chunk_coord_y = GTC(y);
 
         // Inventory
-        const inventory_type = block["inventory"];
+        const inventory_type = BLOCK_ID_MANAGER.get_inventory(id);
         if (inventory_type){
             const chunk_coord_name = chunk_coord_x + "," + chunk_coord_y;
             const inventory_id = INVENTORYS_MANAGER.create_new_inventory(inventory_type);

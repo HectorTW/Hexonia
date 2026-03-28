@@ -7,10 +7,15 @@ class TextureAtlasManager {
         this.canvas = null;
         this.atlas_texture = null;
         this.texture_name_to_atlas_coord = {};
+        this.texture_name_to_bitmap = {};
+        this.tile_id_to_canvas_coords = [];
+        this.tile_id_to_atlas_coords = [];
     }
     async initialize(){
-        // Считаем количество текстур 
+        console.group("%cTEXTURE_ATLAS_MANAGER :>> initialize", "background-color: green; font-weight: bold");
+        // Считаем количество текстур
         const frame_full = RESOURCES_MANAGER.get_all_items("hexagon_frame_full_textures");
+        console.log('frame_full :>> ', frame_full);
         const frame_null = RESOURCES_MANAGER.get_all_items("hexagon_frame_null_textures");
         const full_names = Object.keys(frame_full);
         const null_names = Object.keys(frame_null);
@@ -23,8 +28,8 @@ class TextureAtlasManager {
 
         // Считаем параметры атласа
         const padding = this.padding;
-        const tile_width = HEX_PROP_MANAGER.hex_texture_width;
-        const tile_height = HEX_PROP_MANAGER.hex_texture_height;
+        const tile_width = HEX_PROP_MANAGER.hex_width_px;
+        const tile_height = HEX_PROP_MANAGER.hex_height_px;
         const atlas_tile_width = tile_width + padding * 2;
         const atlas_tile_height = tile_height + padding * 2;
 
@@ -34,8 +39,8 @@ class TextureAtlasManager {
         const atlas_height = textures_per_col * atlas_tile_height;
 
         // Заполняем tile_id_to_canvas_coords и tile_id_to_atlas_coords
-        const tile_id_to_canvas_coords = [];
-        const tile_id_to_atlas_coords = [];
+        this.tile_id_to_canvas_coords = [];
+        this.tile_id_to_atlas_coords = [];
         for (let index = 0; index < textures_amount; index++) {
             const row = Math.floor(index / textures_per_row);
             const col = index % textures_per_row;
@@ -48,8 +53,8 @@ class TextureAtlasManager {
             const u2 = (x + tile_width) / atlas_width;
             const v2 = (y + tile_height) / atlas_height;
 
-            tile_id_to_canvas_coords[index] = [x, y];
-            tile_id_to_atlas_coords[index] = [u1, v1, u2, v2];
+            this.tile_id_to_canvas_coords[index] = [x, y];
+            this.tile_id_to_atlas_coords[index] = [u1, v1, u2, v2];
         }
 
         // Создаём канвас для атласа
@@ -67,39 +72,69 @@ class TextureAtlasManager {
 
         // Размещаем текстуры в атласе
         const draw_tile = (position, image) => {
-            const [x, y] = tile_id_to_canvas_coords[position];
+            const [x, y] = this.tile_id_to_canvas_coords[position];
             ctx.drawImage(image, x, y, tile_width, tile_height);
         }
 
-        sorted_full.forEach((image_name, index) => {
+        let position = 0;
+        const savePromises = [];
+
+        sorted_full.forEach((image_name) => {
             const img = frame_full[image_name];
-            const position_0 = index * 2;
-            const position_1 = index * 2 + 1;
             
+            const position_0 = position;
             draw_tile(position_0, img);
             draw_tile(position_0, frame_0);
-            this.texture_name_to_atlas_coord[image_name + "_0"] = tile_id_to_atlas_coords[position_0];
-            
+            this.texture_name_to_atlas_coord[image_name + "_0"] = this.tile_id_to_atlas_coords[position_0];
+            savePromises.push(
+                this.saveBitMap(position_0).then(bitmap => {
+                    this.texture_name_to_bitmap[image_name + "_0"] = bitmap;
+                })
+            );
+
+            const position_1 = position + 1;
             draw_tile(position_1, img);
             draw_tile(position_1, frame_1);
-            this.texture_name_to_atlas_coord[image_name + "_1"] = tile_id_to_atlas_coords[position_1];
+            this.texture_name_to_atlas_coord[image_name + "_1"] = this.tile_id_to_atlas_coords[position_1];
+            savePromises.push(
+                this.saveBitMap(position_1).then(bitmap => {
+                    this.texture_name_to_bitmap[image_name + "_1"] = bitmap;
+                })
+            );
+
+            position += 2;
         });
-        
-        sorted_null.forEach((image_name, index) => {
+
+        sorted_null.forEach(async (image_name) => {
             const img = frame_null[image_name];
-            const position = index + full_length;
             draw_tile(position, img);
-            this.texture_name_to_atlas_coord[image_name] = tile_id_to_atlas_coords[position];
+            this.texture_name_to_atlas_coord[image_name] = this.tile_id_to_atlas_coords[position];
+            savePromises.push(
+                this.saveBitMap(position).then(bitmap => {
+                    this.texture_name_to_bitmap[image_name] = bitmap;
+                })
+            );
+
+            position++;
         });
-        // console.log('this.canvas :>> ', this.canvas);
+
+        await Promise.all(savePromises);
+
         // document.getElementById("app").appendChild(this.canvas);
         // this.canvas.style.position = "absolute"
         // this.canvas.style.zIndex = "10"
         // this.canvas.style.top = 0;
         // this.canvas.style.left = 0;
-        // // this.canvas.width = "100%"
+        
+        console.log('TEXTURE_ATLAS_MANAGER :>> ', this);
+        console.groupEnd();
+    }
 
-        console.log('this :>> ', this);
+    async saveBitMap(position) {
+        const tile_width = HEX_PROP_MANAGER.hex_width_px;
+        const tile_height = HEX_PROP_MANAGER.hex_height_px;
+        const [x, y] = this.tile_id_to_canvas_coords[position];
+        return createImageBitmap(this.canvas, x, y, tile_width, tile_height);
     }
 
     // Создаем WebGL текстуру из атласа
@@ -113,8 +148,8 @@ class TextureAtlasManager {
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     }
 
-    get_texture_id = (texture_name) => this.texture_ids[texture_name] || 0;
-    get_texture_coords = (id) => this.texture_coords[id] || this.texture_coords[0];
+    get_texture_coords = (texture_name) => this.texture_name_to_atlas_coord[texture_name];
+    get_texture_bitmap = (texture_name) => this.texture_name_to_bitmap[texture_name];
     get_atlas_texture = () => this.atlas_texture;
 }
 

@@ -1,5 +1,4 @@
 import { RESOURCES_MANAGER } from "/src/main/manager-resources.js"
-import { ID_MANAGER } from '/src/main/manager-id.js';
 
 import { Cell_item_base } from "/src/game/item/Cell_item_base.js"
 import { Cell_item_cook_in_fuel } from "/src/game/item/Cell_item_cook_in_fuel.js"

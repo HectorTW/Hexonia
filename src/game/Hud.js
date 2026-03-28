@@ -1,5 +1,5 @@
 import { RESOURCES_MANAGER } from "/src/main/manager-resources.js"
-import { ID_MANAGER } from "/src/main/manager-id.js"
+import { ITEM_ID_MANAGER } from "/src/main/manager-id-item.js"
 
 import { HUD_MANAGER } from "/src/game/manager-hud.js"
 
@@ -40,11 +40,8 @@ export class Hud {
             const item_meta = slot.meta;
             ctx.imageSmoothingEnabled = false;
 
-            const item_name = ID_MANAGER.get_item_name(item_id);
-            const block = RESOURCES_MANAGER.get_item("blocks",item_name);
-            const image_name = block.texture;
-            const image = RESOURCES_MANAGER.get_item("item_textures",image_name);
-            const item_type = block.type;
+            const image = ITEM_ID_MANAGER.get_texture(item_id);
+            const item_type = ITEM_ID_MANAGER.get_texture(item_id);
 
             if (item_type == "block") {
                 ctx.drawImage(

@@ -1,8 +1,9 @@
-import { TEXTURE_ATLAS_MANAGER } from "/src/game/manager-texture-atlas.js"
+import { TEXTURE_ATLAS_MANAGER } from "/src/main/manager-texture-atlas.js"
 import { RESOURCES_MANAGER } from "/src/main/manager-resources.js"
+import { BLOCK_ID_MANAGER } from "/src/main/manager-id-block.js"
+import { ITEM_ID_MANAGER } from "/src/main/manager-id-item.js"
 import { SETINGS_MANAGER } from "/src/main/manager-setings.js"
 import { INPUT_MANAGER } from "/src/main/manager-input.js"
-import { ID_MANAGER } from "/src/main/manager-id.js"
 import { UI_MANAGER } from "/src/main/manager-ui.js"
 
 import { GAME_MANAGER } from "/src/game/manager-game.js"
@@ -14,7 +15,8 @@ class Application {
         this.tick = null;
     }
     async initialize(){
-        console.log("%cApplication :>> initialize", "background-color: green; font-weight: bold");
+        console.group("%cApplication :>> initialize", "background-color: green; font-weight: bold");
+        console.groupEnd();
         await RESOURCES_MANAGER.initialize(
             {
                 "UIs": true,
@@ -31,13 +33,14 @@ class Application {
             }
         )
         await UI_MANAGER.initialize();
-        TEXTURE_ATLAS_MANAGER.initialize();
+        await TEXTURE_ATLAS_MANAGER.initialize();
         SETINGS_MANAGER.initialize();
         INPUT_MANAGER.initialize();
-        ID_MANAGER.initialize();
+        BLOCK_ID_MANAGER.initialize();
+        ITEM_ID_MANAGER.initialize();
 
         // DEBUG //
-        // await UI_MANAGER.UI_obj.onClick["qick_start_button"]();
+        await UI_MANAGER.UI_obj.onClick["qick_start_button"]();
         // DEBUG //
 
         this.tick = setInterval(this.doMainTick, 10)

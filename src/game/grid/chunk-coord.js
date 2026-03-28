@@ -20,8 +20,8 @@ export class ChunkCoord {
     }
     toGlobal(){
         return new GlobalCoord(
-            this.x * HEX_PROP_MANAGER .chunk_depth * HEX_PROP_MANAGER .hex_global_width,
-            this.y * HEX_PROP_MANAGER .chunk_depth * 0.75
+            this.x * HEX_PROP_MANAGER.chunk_depth * HEX_PROP_MANAGER.hex_global_width,
+            this.y * HEX_PROP_MANAGER.chunk_depth * 0.75
         )
     }
 }
